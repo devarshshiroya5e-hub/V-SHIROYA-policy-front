@@ -1,13 +1,16 @@
 {
-  "name": "react-example",
+  "name": "v-shiroya-insurance",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server-openrouter.ts",
-    "build": "esbuild server-openrouter.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/server.cjs",
+    "dev": "vite",
+    "build": "vite build",
+    "build:server": "esbuild server-openrouter.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/server.cjs",
+    "build:all": "npm run build && npm run build:server",
     "start": "node dist/server.cjs",
-    "clean": "rm -rf dist server.cjs",
+    "preview": "vite preview",
+    "clean": "if exist dist rmdir /s /q dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
@@ -33,7 +36,8 @@
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
     "tsx": "^4.21.0",
-    "typescript": "~5.8.2"
+    "esbuild": "^0.25.0"
   }
 }
